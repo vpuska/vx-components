@@ -9,6 +9,15 @@ export class TestPanels extends LitElement {
         h3 {
             margin: 0;
         }
+        vx-panel {
+            --header-adjustment: 25%;
+            --footer-adjustment: 5%;
+            --border-radius: 0.5em;
+        }
+        vx-panel[level="3"],
+        vx-panel[level="4"] {
+            --background-color: light-dark(blue, green);
+        }
     `
 
     renderPanel(level: number) : TemplateResult | typeof nothing {
@@ -19,15 +28,16 @@ export class TestPanels extends LitElement {
                 <h3 slot="header">
                     Level ${level}
                 </h3>
-                This is the test panel level ${level}
-                lorem ipsum dolor sit amet consectetur adipiscing elit non cumque 
-                enim dolores deleniti sed ad lorem soluta vero possimus omnis veniam 
-                laborum et consectetur placeat ex id proident sint et imperdiet soluta 
-                id in dolor enim excepteur id nostrud tempore expedita anim voluptate 
-                ipsum voluptas sunt incididunt sint id vel
+                <p>
+                    This is the test panel level ${level}.  
+                    The header color is adjusted by 25%; the footer by 5%.  
+                    Levels 3 and 4 have had their background color changed using the <code>--background-color</code>
+                    CSS variable.  The colors still honor the level sequence.
+                    The original color is restored for level 5 and 6.
+                </p>
                 ${this.renderPanel(level + 1)}
                 <span slot="footer">
-                    This is the footing
+                    This is the footing for level ${level}
                 </span>
             </vx-panel>
         `

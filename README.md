@@ -10,7 +10,7 @@ The build produces two distributions. The test application (`index.html`, `src/t
 npm run build
 ```
 
-- `dist/library` contains the developer package: ES module and CommonJS entry points, TypeScript declarations, and package metadata points to those outputs. Runtime dependencies are left external.
+- `dist/library` contains the developer package: ES module, TypeScript declarations, and package metadata points to those outputs. Runtime dependencies are left external.
 - `dist/standalone/vx-components.js` is a self-contained browser bundle with Lit and runtime dependencies included. It registers the custom elements when loaded.
 - `npm run build:library` and `npm run build:standalone` build either distribution independently.
 

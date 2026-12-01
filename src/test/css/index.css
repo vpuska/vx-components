@@ -11,16 +11,24 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-:root,
-.vx-light-theme,
-.vx-dark-theme {
-    color: var(--vx-text-color);
-    background-color: var(--vx-panel-color);
-}
-
 body {
+    --vx-color: light-dark(black, white);
+    --vx-background-color: light-dark(#b3bce0, #151512);
+
+    color: var(--vx-color);
+    background-color: var(--vx-background-color);
+
     padding: 0;
     margin: 0;
 }
 
+/* LIGHT THEME */
+.vx-light-theme {
+    color-scheme: light;
+}
+
+/* DARK THEME */
+.vx-dark-theme {
+    color-scheme: dark;
+}
 

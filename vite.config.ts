@@ -1,28 +1,54 @@
-import {defineConfig} from 'vite'
+import {defineConfig, type UserConfig} from 'vite'
 
-export default defineConfig(({mode}) => {
-    const standalone = mode === 'standalone'
-
+function defineBrowser() : UserConfig {
     return {
-        publicDir: mode === 'development' ? 'public' : false,
+        publicDir: false,
         build: {
-            outDir: standalone ? 'dist/standalone' : 'dist/library',
+            outDir: 'dist/browser',
             emptyOutDir: true,
             lib: {
-                entry: 'src/index.ts',
+                entry: 'src/browser.ts',
                 name: 'VXComponents',
-                formats: standalone ? ['iife'] : ['es', 'cjs'],
-                fileName: format => {
-                    if (standalone)
-                        return 'vx-components.js'
-                    return format === 'cjs' ? 'index.cjs' : 'index.js'
-                }
+                formats: ['iife'],
+                fileName: () => { return 'vx-components.js' }
             },
-            ...(standalone ? {} : {
-                rollupOptions: {
-                    external: (id: string) => /^(lit|color2k|path-to-regexp)(\/|$)/.test(id)
-                }
-            })
+            rollupOptions: {
+                external: []
+            }
         }
     }
+}
+
+function defineLibrary() : UserConfig {
+    const externalPackages = [ 'lit', 'color2k', 'path-to-regexp'];
+
+    return {
+        publicDir: false,
+        build: {
+            outDir: 'dist/library',
+            emptyOutDir: true,
+            lib: {
+                entry: {
+                    index: 'src/index.ts',
+                    'components/index': 'src/components/index.ts',
+                    'lib/index': 'src/lib/index.ts'
+                },
+                formats: ['es'],
+                fileName: (format, entryName) => {
+                    return `${entryName}.${format === 'es' ? 'js' : 'cjs'}`
+                }
+            },
+            rollupOptions: {
+                external: (id: string) =>
+                    externalPackages.some(pkg => id === pkg || id.startsWith(`${pkg}/`)),
+                output: {
+                    chunkFileNames: 'chunks/[name]-[hash].js'
+                }
+            }
+        }
+    }
+}
+
+export default defineConfig(({mode}) => {
+    return (mode === 'browser' ? defineBrowser() : defineLibrary());
 })

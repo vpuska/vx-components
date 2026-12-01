@@ -2,7 +2,7 @@ import {LitElement, html, css, nothing,} from 'lit'
 import {customElement, state, queryAll, query} from "lit/decorators.js";
 import "../../components/vx-svg/vx-svg.ts";
 import {testIcons, defaultIcons} from "../lib/test-icons.ts"
-import type {SVGLibrary} from "../../lib/svg/svg-register.ts";
+import type {SVGLibrary} from "../../lib";
 import VxSvg from "../../components/vx-svg/vx-svg.ts";
 
 @customElement('t-svg')
@@ -19,18 +19,41 @@ export class TestSVG extends LitElement {
             padding: 1em;
             margin: 1em;
         }
-        
-        div#icons.fontsize-1 vx-svg { font-size: 2em; }
-        div#icons.fontsize-2 vx-svg { font-size: 4em; }
-        div#icons.fontsize-3 vx-svg { font-size: 8em; }
-        div#icons.size-1 vx-svg { height: 18px; width: 18px; }
-        div#icons.size-2 vx-svg { height: 36px; width: 36px; }
-        div#icons.size-3 vx-svg { height: 48px; width: 48px; }
-        
-        div#icons.color-1 vx-svg { color: var(--vx-text-color); }
-        div#icons.color-2 vx-svg { color: red; }
-        div#icons.color-3 vx-svg { color: green; }
-        div#icons.color-4 vx-svg { color: blue; }
+
+        div#icons.fontsize-1 vx-svg {
+            font-size: 2em;
+        }
+        div#icons.fontsize-2 vx-svg {
+            font-size: 4em;
+        }
+        div#icons.fontsize-3 vx-svg {
+            font-size: 8em;
+        }
+        div#icons.size-1 vx-svg {
+            height: 18px;
+            width: 18px;
+        }
+        div#icons.size-2 vx-svg {
+            height: 36px;
+            width: 36px;
+        }
+        div#icons.size-3 vx-svg {
+            height: 48px;
+            width: 48px;
+        }
+
+        div#icons.color-1 vx-svg {
+            color: var(--vx-color);
+        }
+        div#icons.color-2 vx-svg {
+            color: red;
+        }
+        div#icons.color-3 vx-svg {
+            color: green;
+        }
+        div#icons.color-4 vx-svg {
+            color: blue;
+        }
     `
 
     @state() lib: SVGLibrary = defaultIcons;

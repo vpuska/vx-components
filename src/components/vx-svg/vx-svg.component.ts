@@ -1,6 +1,6 @@
 import {LitElement, html, css} from 'lit'
 import {customElement, property} from 'lit/decorators.js'
-import {systemIcons, registerSvgLibrary, getSvgLibrary} from "../../lib/svg.ts";
+import {systemIcons, registerSvgLibrary, getSvgLibrary, hasSvgLibrary} from "../../lib";
 
 /**
  * vx-svg is a component that renders an SVG icon from the vx-svg library.
@@ -37,18 +37,26 @@ export class VxSvg extends LitElement {
         </svg>
     `
 
-    @property({type: String}) library = 'default';
+    @property({type: String}) library = null;
     @property({type: String}) name = '';
     @property({type: Boolean}) button = false;
 
 
     render() {
-        const lib = getSvgLibrary(this.library) || {};
-        // cannot find svg in library..
-        if (this.name in lib)
-            return lib[this.name];
-        else
-            return VxSvg.notFoundIcon;
+        const nameParts = this.name.split('.');
+        if (nameParts.length === 1)
+            nameParts.unshift('default');
+        if (nameParts.length === 2) {
+            let [library, name] = nameParts;
+            if (this.library) // library overrides name
+                library = this.library;
+            if (hasSvgLibrary(library)) {
+                const lib = getSvgLibrary(library)!;
+                if (name in lib)
+                    return lib[name];
+            }
+        }
+        return VxSvg.notFoundIcon;
     }
 }
 

@@ -1,5 +1,5 @@
 {
-    "$schema": "http://json.schemastore.org/web-types",
+    "$schema": "http://json.schemastore.org/web-types.json",
     "name": "vx-components",
     "version": "0.0.1",
     "framework": "lit",
@@ -9,7 +9,7 @@
             "elements": [
                 {
                     "name": "vx-panel",
-                    "description": "A nestable container for a logical grouping of content. When nested, the panel's colors\r\ncan be adjusted using the level attribute. 0 is the bottom-most level.  Higher levels\r\nlighten or darken the panel depending on whether the theme is light or dark.\r\n### Slots\r\n- `header` - The header of the panel.\r\n- `footer` - The footer of the panel.\r\n### CSS Properties\r\n- `--vx-panel-color` - The background color of the panel\r\n- `--vx-text-color` - The text color of the panel`",
+                    "description": "A nestable container for a logical grouping of content. When nested, the panel's colors\r\ncan be adjusted using the level attribute. 0 is the bottom-most level.  Higher levels\r\nlighten or darken the panel depending on whether the theme is light or dark.\r\n<br><a href=\"https://vpuska.github.io/vx-docs/components/vx-panel/\">Documentation</a>",
                     "source": {
                         "module": "./src/components/vx-panel/vx-panel.component.ts",
                         "symbol": "VxPanel"
@@ -48,7 +48,7 @@
                                 "value": {
                                     "type": "CSSResult",
                                     "required": true,
-                                    "default": "\"css`\\r\\n        :host {\\r\\n            display: block;\\r\\n            padding: 0;\\r\\n            margin: 1em;\\r\\n            border-radius: 0.5em;\\r\\n            border: 1px solid;\\r\\n            --border-color: none;\\r\\n            --background-color: none;\\r\\n            ${assignColors(0)}\\r\\n        }\\r\\n        :host([level=\\\"1\\\"]) { ${assignColors(10)} }\\r\\n        :host([level=\\\"2\\\"]) { ${assignColors(20)} }\\r\\n        :host([level=\\\"3\\\"]) { ${assignColors(30)} }\\r\\n        :host([level=\\\"4\\\"]) { ${assignColors(40)} }\\r\\n        :host([level=\\\"5\\\"]) { ${assignColors(50)} }\\r\\n        :host([level=\\\"6\\\"]) { ${assignColors(60)} }\\r\\n        \\r\\n        div {\\r\\n            padding: 0.5em;\\r\\n        }\\r\\n        \\r\\n        div#header, div#footer {\\r\\n            border: none;\\r\\n        }\\r\\n        div#body.has-header {\\r\\n            border-top: 1px solid var(--border-color);\\r\\n        }\\r\\n        div#body.has-footer {\\r\\n            border-bottom: 1px solid var(--border-color);\\r\\n        }\\r\\n    `\""
+                                    "default": "\"css`\\r\\n        /* just to suppress editor warnings */\\r\\n        :host {\\r\\n            display: block;\\r\\n            padding: 0;\\r\\n            margin: 1em;\\r\\n            border-radius: 0.5em;\\r\\n            border: 1px solid;\\r\\n            ${assignColors(0)}\\r\\n        }\\r\\n        :host([level=\\\"1\\\"]) { ${assignColors(10)} }\\r\\n        :host([level=\\\"2\\\"]) { ${assignColors(20)} }\\r\\n        :host([level=\\\"3\\\"]) { ${assignColors(30)} }\\r\\n        :host([level=\\\"4\\\"]) { ${assignColors(40)} }\\r\\n        :host([level=\\\"5\\\"]) { ${assignColors(50)} }\\r\\n        :host([level=\\\"6\\\"]) { ${assignColors(60)} }\\r\\n        \\r\\n        div {\\r\\n            padding: 0.5em;\\r\\n        }\\r\\n        \\r\\n        div#header, div#footer {\\r\\n            border: none;\\r\\n        }\\r\\n        div#body.has-header {\\r\\n            border-top: 1px solid var(--l-border-color);\\r\\n        }\\r\\n        div#body.has-footer {\\r\\n            border-bottom: 1px solid var(--l-border-color);\\r\\n        }\\r\\n    `\""
                                 },
                                 "source": {
                                     "module": "./src/components/vx-panel/vx-panel.component.ts",
@@ -109,7 +109,7 @@
                 },
                 {
                     "name": "vx-route",
-                    "description": "A route is a container for a set of content that is displayed when a specific URL fragment is\r\nmatched by the parent `vx-router` element.<br>\r\n<a href=\"https://vpuska.github.io/vx-docs/Components/vx-route/\">Documentation</a>",
+                    "description": "A route is a container for a set of content that is displayed when a specific URL fragment is\r\nmatched by the parent `vx-router` element.\r\n<br><a href=\"https://vpuska.github.io/vx-docs/Components/vx-route/\">Documentation</a>",
                     "source": {
                         "module": "./src/components/vx-route/vx-route.component.ts",
                         "symbol": "VxRoute"
@@ -328,7 +328,7 @@
                 },
                 {
                     "name": "vx-router",
-                    "description": "A simple application router to render routes conditionally based on the current URL.\r\nEach route is declared as a slotted `vx-route` element.",
+                    "description": "A simple application router to render routes conditionally based on the current URL.\r\nEach route is declared as a slotted `vx-route` element.\r\n<br><a href=\"https://vpuska.github.io/vx-docs/Components/vx-router/\">Documentation</a>",
                     "source": {
                         "module": "./src/components/vx-router/vx-router.component.ts",
                         "symbol": "VxRouter"
@@ -427,7 +427,7 @@
                 },
                 {
                     "name": "vx-svg",
-                    "description": "vx-svg is a component that renders an SVG icon from the vx-svg library.",
+                    "description": "vx-svg is a component that renders an SVG icon from the vx-svg library.\r\n<br><a href=\"https://vpuska.github.io/vx-docs/Components/vx-svg/\">Documentation</a>",
                     "source": {
                         "module": "./src/components/vx-svg/vx-svg.component.ts",
                         "symbol": "VxSvg"
@@ -438,9 +438,10 @@
                             "required": false,
                             "priority": "normal",
                             "value": {
-                                "type": "string",
+                                "kind": "plain",
+                                "type": "null",
                                 "required": true,
-                                "default": "\"default\""
+                                "default": "null"
                             },
                             "source": {
                                 "module": "./src/components/vx-svg/vx-svg.component.ts",
@@ -485,7 +486,7 @@
                                 "value": {
                                     "type": "CSSResult",
                                     "required": true,
-                                    "default": "\"css`\\r\\n        :host {\\r\\n            display: inline-block;\\r\\n            justify-content: center;\\r\\n            align-items: center;\\r\\n        }\\r\\n        svg {\\r\\n            padding: 0.1em;\\r\\n            width: inherit;\\r\\n            height: inherit;\\r\\n        }\\r\\n\\r\\n        :host([button]) svg:hover {\\r\\n            background-color: color-mix(in oklab, contrast-color(transparent), transparent);\\r\\n            cursor: pointer;\\r\\n        }\\r\\n    `\""
+                                    "default": "\"css`\\r\\n        :host {\\r\\n            display: inline-block;\\r\\n            justify-content: center;\\r\\n            align-items: center;\\r\\n        }\\r\\n        svg {\\r\\n            width: inherit;\\r\\n            height: inherit;\\r\\n        }\\r\\n        :host([button]) svg:hover {\\r\\n            background: rgba(255, 255, 255, 0.5);\\r\\n            cursor: pointer;\\r\\n        }\\r\\n    `\""
                                 },
                                 "source": {
                                     "module": "./src/components/vx-svg/vx-svg.component.ts",
@@ -511,9 +512,10 @@
                                 "required": false,
                                 "priority": "normal",
                                 "value": {
-                                    "type": "string",
+                                    "kind": "plain",
+                                    "type": "null",
                                     "required": true,
-                                    "default": "\"default\""
+                                    "default": "null"
                                 },
                                 "source": {
                                     "module": "./src/components/vx-svg/vx-svg.component.ts",
@@ -547,11 +549,6 @@
                                     "module": "./src/components/vx-svg/vx-svg.component.ts",
                                     "symbol": "VxSvg.button"
                                 }
-                            }
-                        ],
-                        "events": [
-                            {
-                                "name": "vx-click"
                             }
                         ]
                     }

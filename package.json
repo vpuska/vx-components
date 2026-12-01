@@ -1,28 +1,39 @@
 {
-  "name": "vx-components",
-  "version": "0.0.0",
+  "name": "@vpuska/vx-components",
+  "version": "0.0.1",
   "type": "module",
-  "main": "./dist/library/index.cjs",
+  "main": "./dist/library/index.js",
   "module": "./dist/library/index.js",
   "types": "./dist/library/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/library/types/index.d.ts",
-      "import": "./dist/library/index.js",
-      "require": "./dist/library/index.cjs"
+      "import": "./dist/library/index.js"
+    },
+    "./components": {
+      "types": "./dist/library/types/components/index.d.ts",
+      "import": "./dist/library/components/index.js"
+    },
+    "./lib": {
+      "types": "./dist/library/types/lib/index.d.ts",
+      "import": "./dist/library/lib/index.js"
+    },
+    "./browser": {
+      "default": "./dist/browser/vx-components.js"
     }
   },
   "files": [
-    "dist/library"
+    "dist/library",
+    "dist/browser"
   ],
   "web-types": [
     "./vx-webtypes.json"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:library && npm run build:standalone",
+    "build": "npm run build:library && npm run build:browser",
     "build:library": "vite build --mode library && tsc -p tsconfig.build.json && node scripts/rewrite-type-imports.mjs",
-    "build:standalone": "vite build --mode standalone",
+    "build:browser": "vite build --mode browser",
     "preview": "vite preview",
     "webtypes": "wca-webtypes analyse src/components/**/*.component.ts --format webtypes --outFile vx-webtypes.json"
   },
@@ -41,7 +52,10 @@
       "name": "vx-components",
       "version": "0.0.1",
       "framework": "lit",
-      "description-markup": "markdown"
+      "description-markup": "markdown",
+      "formats": [
+        "es"
+      ]
     }
   }
 }

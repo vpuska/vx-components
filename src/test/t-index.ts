@@ -97,12 +97,8 @@ export class TIndex extends LitElement {
 
                     <h2>Router Tests</h2>
                     <div class="buttons" @click=${this.runTest}>
-                        <button data-element="t-routing/component/">Router Tests</button>
-                    </div>
-
-                    <h2>Router Tests with #hash</h2>
-                    <div class="buttons" @click=${this.runTest}>
-                        <button data-element="t-routing/slotted/">Router Tests</button>
+                        <button data-element="t-routing/component/">Router Tests (component)</button>
+                        <button data-element="t-routing/slotted/">Router Tests (slotted)</button>
                     </div>
                 </vx-route>
 
